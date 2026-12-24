@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>משחק זיכרון וחידה</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --tile: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --err: #f87171;
+      --border: rgba(255,255,255,0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      background: radial-gradient(circle at top, #1e293b, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.85);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand { font-weight: 700; }
+    .btn {
+      background: var(--accent);
+      color: #041826;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-ghost {
+      background: var(--tile);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ok { background: var(--ok); color: #052e16; }
+    .btn-sm { padding: 6px 10px; font-size: 0.85rem; }
+    .wrap { max-width: 840px; margin: 28px auto; padding: 0 16px 48px; }
+    .card {
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+    }
+    .hidden { display: none !important; }
+    p { color: var(--muted); line-height: 1.65; }
+    .meta { display: flex; gap: 16px; flex-wrap: wrap; color: var(--muted); margin-bottom: 16px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 600px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .tile {
+      min-height: 106px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--tile);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.35;
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      word-break: break-word;
+    }
+    .tile.open { background: #0284c7; color: #fff; }
+    .tile.done { background: #16a34a; color: #fff; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+    .riddle-img {
+      display: block;
+      max-width: 100%;
+      max-height: 320px;
+      margin: 14px auto 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      object-fit: contain;
+      background: #0b1220;
+    }
+    input[type="text"], input[type="password"], textarea {
+      width: 100%;
+      background: #0b1220;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .msg { margin-top: 10px; font-weight: 600; min-height: 22px; }
+    .msg.err { color: var(--err); }
+    .msg.ok { color: #86efac; }
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal {
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 18px; }
+    .tab {
+      background: #0b1220;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tab.active { background: var(--accent); color: #041826; border-color: transparent; }
+    .field { margin-bottom: 12px; }
+    .field > label { display: block; margin-bottom: 5px; font-size: 0.9rem; font-weight: 600; }
+    .pair-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+    @media (max-width: 560px) { .pair-row { grid-template-columns: 1fr; } }
+    .pair-head { font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand" id="uiTopTitle">משימה: סביבה והופעה</span>
+    <button type="button" class="btn btn-ghost btn-sm" id="openEditorBtn" fdprocessedid="1mnp5k">⚙️ הגדרות</button>
+  </header>
+
+  <main class="wrap">
+    <section class="card hidden" id="s-start">
+      <h1 id="uiStartTitle">ברוכים הבאים למשימה</h1>
+      <p id="uiStartDesc">התאימו את כל הזוגות בדף 1 ובדף 2, עברו למסך הסיום ופתרו את החידה כדי לקבל את הרמז הבא.</p>
+      <div class="row"><button type="button" class="btn" id="btnStart" fdprocessedid="5ze6ie">התחלת המשחק</button></div>
+    </section>
+
+    <section class="card" id="s-l1">
+      <div class="meta">
+        <span>דף 1 מתוך 2</span>
+        <span>מהלכים: <strong id="moves1">1</strong></span>
+        <span>זוגות: <strong id="pairs1">0/5</strong></span>
+      </div>
+      <div class="grid" id="grid1"><button type="button" class="tile" fdprocessedid="fvkc2">؟</button><button type="button" class="tile" fdprocessedid="97wy6u">؟</button><button type="button" class="tile" fdprocessedid="lb9av4">؟</button><button type="button" class="tile" fdprocessedid="4bu8yd">؟</button><button type="button" class="tile" fdprocessedid="ygomer">؟</button><button type="button" class="tile" fdprocessedid="lt9oca">؟</button><button type="button" class="tile" fdprocessedid="1yd7l">؟</button><button type="button" class="tile" fdprocessedid="zd6fp9">؟</button><button type="button" class="tile" fdprocessedid="f1usvl">؟</button><button type="button" class="tile" fdprocessedid="2nt">؟</button></div>
+      <div class="row"><button type="button" class="btn btn-ok" id="btnToL2" fdprocessedid="0ri31c" disabled="">מעבר לדף 2 מתוך 2</button></div>
+    </section>
+
+    <section class="card hidden" id="s-l2">
+      <div class="meta">
+        <span>דף 2 מתוך 2</span>
+        <span>מהלכים: <strong id="moves2">31</strong></span>
+        <span>זוגות: <strong id="pairs2">9/9</strong></span>
+      </div>
+      <div class="grid" id="grid2"><button type="button" class="tile open done" fdprocessedid="irquom">בעלי חיים ימיים</button><button type="button" class="tile open done" fdprocessedid="wwqhll">ס'- אילת</button><button type="button" class="tile open done" fdprocessedid="f4wcij">ס'- פארק הירקון</button><button type="button" class="tile open done" fdprocessedid="b7pvq">ס'- ים המלח</button><button type="button" class="tile open done" fdprocessedid="ssm707">ס'- חוף ים</button><button type="button" class="tile open done" fdprocessedid="vxb2na">ס'- החרמון</button><button type="button" class="tile open done" fdprocessedid="q60roc">אצטרובל</button><button type="button" class="tile open done" fdprocessedid="kxh1f4">ס'- הנגב</button><button type="button" class="tile open done" fdprocessedid="697cyd">הכותל המערבי</button><button type="button" class="tile open done" fdprocessedid="4r6ula">ס'- ירושלים</button><button type="button" class="tile open done" fdprocessedid="n20e8">הכינרת</button><button type="button" class="tile open done" fdprocessedid="ujq0g6">פתיתי שלג</button><button type="button" class="tile open done" fdprocessedid="dtt28s">גביש מלח</button><button type="button" class="tile open done" fdprocessedid="trj4ut">נחל הירקון</button><button type="button" class="tile open done" fdprocessedid="j7g8wa2">ס'- טבריה</button><button type="button" class="tile open done" fdprocessedid="hlt0t">הים האדום</button><button type="button" class="tile open done" fdprocessedid="m7zgy8">חיות מדבר</button><button type="button" class="tile open done" fdprocessedid="45m119">ס'- יערות הכרמל</button></div>
+      <div class="row"><button type="button" class="btn btn-ok" id="btnToEnd" fdprocessedid="dkawl">סיום המשחקים</button></div>
+    </section>
+
+    <section class="card hidden" id="s-end">
+      <h1 id="uiEndTitle">כל הכבוד! הייתם 100% והראיתם שאתם יודעים להתייחס לסביבתכם והופעתכם בהדרכה.</h1>
+      <p id="uiEndCredits">סיימתם את שני שלבי הזיכרון. לחצו למעבר לדף החידה.</p>
+      <div class="row">
+        <button type="button" class="btn" id="btnToRiddle">לדף החידה</button>
+        <button type="button" class="btn btn-ghost" id="btnRestart1">שחק שוב</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="s-riddle">
+      <h1 id="uiRiddleTitle">גלו מה הן המילים המבולגנות, וענו על השאלה. יש להזין את התשובה בתיבת הטקסט למטה.</h1>
+      <p id="uiRiddleText">םהמ ישאר תוביתה מילכל הכרדהל הנוכנ הדימעו לומ להק ?</p>
+      <img id="uiRiddleImg" class="riddle-img hidden" alt="תמונה לחידה">
+      <div class="field">
+        <label for="riddleInput">פתרון החידה</label>
+        <input type="text" id="riddleInput" placeholder="הקלד תשובה..." autocomplete="off" fdprocessedid="j8cufe">
+      </div>
+      <div class="row">
+        <button type="button" class="btn" id="btnCheckRiddle" fdprocessedid="3rgnz6">בדיקה</button>
+        <button type="button" class="btn btn-ghost" id="btnBackEnd" fdprocessedid="cn485m">חזרה לסיום</button>
+      </div>
+      <div class="msg ok" id="riddleMsg">נכון! מעביר לרמז...</div>
+    </section>
+
+    <section class="card hidden" id="s-hint">
+      <h1 id="uiHintTitle">נכון מאוד!</h1>
+      <p id="uiHintText">הרמז למשימה הבאה יופיע כאן.</p>
+      <div class="row"><button type="button" class="btn btn-ghost" id="btnRestart2">התחל מחדש</button></div>
+    </section>
+  </main>
+
+  <div class="backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div id="authView" class="hidden">
+        <h2>כניסת מנהל</h2>
+        <div class="field">
+          <label for="passInput">סיסמה (ברירת מחדל: 1234)</label>
+          <input type="password" id="passInput">
+        </div>
+        <div class="row">
+          <button type="button" class="btn" id="btnLogin">כניסה</button>
+          <button type="button" class="btn btn-ghost" id="btnCancelAuth">ביטול</button>
+        </div>
+        <div class="msg err" id="authMsg"></div>
+      </div>
+
+      <div class="" id="editorView">
+        <h2>עריכת אתר</h2>
+        <div class="tabs">
+          <button type="button" class="tab" data-tab="general" fdprocessedid="qkocb">כללי וסיום</button>
+          <button type="button" class="tab" data-tab="pairs1" fdprocessedid="jaij4h">זוגות דף 1</button>
+          <button type="button" class="tab" data-tab="pairs2" fdprocessedid="i8nqef">זוגות דף 2</button>
+          <button type="button" class="tab active" data-tab="riddle" fdprocessedid="spit62">חידה ורמז</button>
+        </div>
+
+        <div id="tab-general" class="hidden">
+          <div class="field"><label>כותרת עליונה</label><input type="text" id="edTopTitle" fdprocessedid="f8jr6"></div>
+          <div class="field"><label>כותרת פתיחה</label><input type="text" id="edStartTitle" fdprocessedid="aoihv"></div>
+          <div class="field"><label>תיאור המשימה</label><textarea id="edStartDesc"></textarea></div>
+          <div class="field"><label>כותרת מסך סיום</label><input type="text" id="edEndTitle" fdprocessedid="siqrvh"></div>
+          <div class="field"><label>כתוביות מסך סיום</label><textarea id="edEndCredits"></textarea></div>
+          <div class="field"><label>סיסמת מנהל</label><input type="text" id="edPass" fdprocessedid="eg3k1p"></div>
+        </div>
+
+        <div class="hidden" id="tab-pairs1">
+          <div class="pair-head">כל שורה היא זוג שמתאים זה לזה (מילים או משפטים שונים).</div>
+          <div id="pairsList1"><div class="pair-row">
+          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
+          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
+          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
+        </div><div class="pair-row">
+          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
+          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
+          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
+        </div><div class="pair-row">
+          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
+          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
+          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
+        </div><div class="pair-row">
+          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
+          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
+          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
+        </div><div class="pair-row">
+          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
+          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
+          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
+        </div></div>
+          <button type="button" class="btn btn-ghost btn-sm" id="addPair1" fdprocessedid="gegqzc">+ הוסף זוג לדף 1</button>
+        </div>
+
+        <div class="hidden" id="tab-pairs2">
+          <div class="pair-head">כל שורה היא זוג שמתאים זה לזה לדף 2.</div>
+          <div id="pairsList2"><div class="pair-row">
+          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
+          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
+          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
+        </div><div class="pair-row">
+          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
+          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
+          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
+        </div><div class="pair-row">
+          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
+          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
+          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
+        </div><div class="pair-row">
+          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
+          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
+          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
+        </div><div class="pair-row">
+          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
+          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
+          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
+        </div><div class="pair-row">
+          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
+          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
+          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
+        </div><div class="pair-row">
+          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
+          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
+          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
+        </div><div class="pair-row">
+          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
+          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
+          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
+        </div><div class="pair-row">
+          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
+          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
+          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
+        </div></div>
+          <button type="button" class="btn btn-ghost btn-sm" id="addPair2" fdprocessedid="w8vw3f">+ הוסף זוג לדף 2</button>
+        </div>
+
+        <div class="" id="tab-riddle">
+          <div class="field"><label>כותרת החידה</label><input type="text" id="edRiddleTitle" fdprocessedid="vamh7"></div>
+          <div class="field"><label>נוסח החידה</label><textarea id="edRiddleText"></textarea></div>
+          <div class="field">
+            <label>תמונה לחידה (אופציונלי)</label>
+            <input type="file" id="edRiddleFile" accept="image/*">
+            <div class="row">
+              <button type="button" class="btn btn-ghost btn-sm" id="btnRemoveImg" fdprocessedid="zwoz7">הסר תמונה</button>
+              <span class="pair-head" id="imgState">ללא תמונה</span>
+            </div>
+          </div>
+          <div class="field"><label>תשובות נכונות (מופרדות בפסיק)</label><input type="text" id="edRiddleAnswers" fdprocessedid="ftyvyp"></div>
+          <div class="field"><label>כותרת מסך הרמז</label><input type="text" id="edHintTitle" fdprocessedid="5f8tq"></div>
+          <div class="field"><label>הרמז למשימה הבאה</label><textarea id="edHintText"></textarea></div>
+        </div>
+
+        <div class="row">
+          <button type="button" class="btn btn-ok" id="btnSave" fdprocessedid="5mob7">שמור שינויים</button>
+          <button type="button" class="btn" id="btnDownload" fdprocessedid="y1cvqt">הורד index.html מעודכן</button>
+          <button type="button" class="btn btn-ghost" id="btnCloseEditor" fdprocessedid="rbtl7y">סגור</button>
+        </div>
+        <div class="msg ok" id="editorMsg"></div>
+      </div>
+    </div>
+  </div>
+
+  <script id="embedded-config" type="application/json">{"adminPass":"1621","topTitle":"משימה: סביבה והופעה","startTitle":"ברוכים הבאים למשימה","startDesc":"התאימו את כל הזוגות בדף 1 ובדף 2, עברו למסך הסיום ופתרו את החידה כדי לקבל את הרמז הבא.","pairs1":[{"a":"דגמ\"ח ארוך","b":"ג'ינס קרוע"},{"a":"חולצת של\"ח","b":"גופיה"},{"a":"נעליים סגורות","b":"כפכפים"},{"a":"ידיים חופשיות","b":"ידיים בכיסים"},{"a":"עמידה זקופה","b":"עמידה כפופה"}],"pairs2":[{"a":"ס'- ירושלים","b":"הכותל המערבי"},{"a":"ס'- פארק הירקון","b":"נחל הירקון"},{"a":"ס'- הנגב","b":"חיות מדבר"},{"a":"ס'- החרמון","b":"פתיתי שלג"},{"a":"ס'- חוף ים","b":"בעלי חיים ימיים"},{"a":"ס'- אילת","b":"הים האדום"},{"a":"ס'- טבריה","b":"הכינרת"},{"a":"ס'- יערות הכרמל","b":"אצטרובל"},{"a":"ס'- ים המלח","b":"גביש מלח"}],"endTitle":"כל הכבוד! הייתם 100% והראיתם שאתם יודעים להתייחס לסביבתכם והופעתכם בהדרכה.","endCredits":"סיימתם את שני שלבי הזיכרון. לחצו למעבר לדף החידה.","riddleTitle":"גלו מה הן המילים המבולגנות, וענו על השאלה. יש להזין את התשובה בתיבת הטקסט למטה.","riddleText":"םהמ ישאר תוביתה מילכל הכרדהל הנוכנ הדימעו לומ להק ?","riddleImage":"","riddleAnswers":["קתימבה נס\"א","קתימבה נסא."],"hintTitle":"נכון מאוד!","hintText":"הרמז למשימה הבאה יופיע כאן."}</script>
+  <script>
+    (function () {
+      const STORAGE_KEY = "memory_pairs_riddle_v1";
+
+      const DEFAULT_CFG = {
+        adminPass: "1234",
+        topTitle: "המשימה",
+        startTitle: "ברוכים הבאים למשימה",
+        startDesc: "התאימו את כל הזוגות בדף 1 ובדף 2, עברו למסך הסיום ופתרו את החידה כדי לקבל את הרמז.",
+        pairs1: [
+          { a: "בירת ישראל", b: "ירושלים" },
+          { a: "כוכב הלכת הקרוב לשמש", b: "חמה" },
+          { a: "התחלה של סיפור טוב", b: "פעם אחת" },
+          { a: "שומר על הדלת", b: "מפתח" }
+        ],
+        pairs2: [
+          { a: "משהו שאפשר לפתוח ולא לסגור", b: "סוד" },
+          { a: "כלי שמראה צפון", b: "מצפן" },
+          { a: "הפך של 'אמת'", b: "שקר" },
+          { a: "סיום של מסע", b: "יעד" }
+        ],
+        endTitle: "כל הכבוד!",
+        endCredits: "סיימתם את שני שלבי הזיכרון. לחצו להמשך אל החידה.",
+        riddleTitle: "החידה",
+        riddleText: "כתבו כאן את החידה שלכם.",
+        riddleImage: "",
+        riddleAnswers: ["תשובה"],
+        hintTitle: "נכון מאוד!",
+        hintText: "הרמז למשימה הבאה יופיע כאן."
+      };
+
+      function readEmbedded() {
+        const el = document.getElementById("embedded-config");
+        if (!el || !el.textContent) return null;
+        try {
+          const parsed = JSON.parse(el.textContent);
+          return parsed && Object.keys(parsed).length ? parsed : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function readStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function writeStorage(val) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(val));
+        } catch {}
+      }
+
+      let cfg = { ...DEFAULT_CFG, ...(readEmbedded() || readStorage() || {}) };
+      let draftImg = cfg.riddleImage || "";
+
+      function show(id) {
+        document.querySelectorAll("main > section").forEach((s) => s.classList.add("hidden"));
+        const target = document.getElementById(id);
+        if (target) target.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function applyUI() {
+        document.getElementById("uiTopTitle").textContent = cfg.topTitle;
+        document.getElementById("uiStartTitle").textContent = cfg.startTitle;
+        document.getElementById("uiStartDesc").textContent = cfg.startDesc;
+        document.getElementById("uiEndTitle").textContent = cfg.endTitle;
+        document.getElementById("uiEndCredits").textContent = cfg.endCredits;
+        document.getElementById("uiRiddleTitle").textContent = cfg.riddleTitle;
+        document.getElementById("uiRiddleText").textContent = cfg.riddleText;
+        document.getElementById("uiHintTitle").textContent = cfg.hintTitle;
+        document.getElementById("uiHintText").textContent = cfg.hintText;
+
+        const img = document.getElementById("uiRiddleImg");
+        if (cfg.riddleImage) {
+          img.src = cfg.riddleImage;
+          img.classList.remove("hidden");
+        } else {
+          img.removeAttribute("src");
+          img.classList.add("hidden");
+        }
+      }
+
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function runLevel(pairs, gridId, movesId, pairsId, nextBtnId) {
+        const valid = (pairs || []).filter((p) => (p.a || "").trim() && (p.b || "").trim());
+        const list = valid.length ? valid : DEFAULT_CFG.pairs1;
+        const cards = [];
+        list.forEach((p, idx) => {
+          cards.push({ pairId: idx, text: p.a.trim() });
+          cards.push({ pairId: idx, text: p.b.trim() });
+        });
+        const deck = shuffle(cards);
+
+        const grid = document.getElementById(gridId);
+        const movesEl = document.getElementById(movesId);
+        const pairsEl = document.getElementById(pairsId);
+        const nextBtn = document.getElementById(nextBtnId);
+
+        grid.innerHTML = "";
+        movesEl.textContent = "0";
+        pairsEl.textContent = `0/${list.length}`;
+        nextBtn.disabled = true;
+
+        let moves = 0;
+        let matched = 0;
+        let first = null;
+        let lock = false;
+
+        deck.forEach((card) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tile";
+          btn.textContent = "؟";
+
+          btn.addEventListener("click", () => {
+            if (lock || btn.classList.contains("open") || btn.classList.contains("done")) return;
+            btn.classList.add("open");
+            btn.textContent = card.text;
+
+            if (!first) {
+              first = { btn, pairId: card.pairId };
+              return;
+            }
+
+            moves += 1;
+            movesEl.textContent = String(moves);
+
+            if (first.pairId === card.pairId && first.btn !== btn) {
+              first.btn.classList.add("done");
+              btn.classList.add("done");
+              matched += 1;
+              pairsEl.textContent = `${matched}/${list.length}`;
+              first = null;
+              if (matched === list.length) nextBtn.disabled = false;
+            } else {
+              lock = true;
+              const prevBtn = first.btn;
+              first = null;
+              setTimeout(() => {
+                prevBtn.classList.remove("open");
+                prevBtn.textContent = "؟";
+                btn.classList.remove("open");
+                btn.textContent = "؟";
+                lock = false;
+              }, 750);
+            }
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      document.getElementById("btnStart").addEventListener("click", () => {
+        runLevel(cfg.pairs1, "grid1", "moves1", "pairs1", "btnToL2");
+        show("s-l1");
+      });
+      document.getElementById("btnToL2").addEventListener("click", () => {
+        runLevel(cfg.pairs2, "grid2", "moves2", "pairs2", "btnToEnd");
+        show("s-l2");
+      });
+      document.getElementById("btnToEnd").addEventListener("click", () => show("s-end"));
+      document.getElementById("btnRestart1").addEventListener("click", () => show("s-start"));
+      document.getElementById("btnRestart2").addEventListener("click", () => show("s-start"));
+      document.getElementById("btnBackEnd").addEventListener("click", () => show("s-end"));
+
+      document.getElementById("btnToRiddle").addEventListener("click", () => {
+        document.getElementById("riddleInput").value = "";
+        document.getElementById("riddleMsg").textContent = "";
+        show("s-riddle");
+      });
+
+      const norm = (s) => (s || "").trim().toLowerCase().replace(/\s+/g, " ");
+      document.getElementById("btnCheckRiddle").addEventListener("click", () => {
+        const ans = norm(document.getElementById("riddleInput").value);
+        const okList = (cfg.riddleAnswers || []).map(norm).filter(Boolean);
+        const msg = document.getElementById("riddleMsg");
+        if (!ans) {
+          msg.className = "msg err";
+          msg.textContent = "נא להקליד תשובה.";
+          return;
+        }
+        if (okList.includes(ans)) {
+          msg.className = "msg ok";
+          msg.textContent = "נכון! מעביר לרמז...";
+          setTimeout(() => show("s-hint"), 450);
+        } else {
+          msg.className = "msg err";
+          msg.textContent = "לא נכון, נסו שוב.";
+        }
+      });
+
+      const backdrop = document.getElementById("modalBackdrop");
+      const authView = document.getElementById("authView");
+      const editorView = document.getElementById("editorView");
+
+      function createPairRow(container, aVal, bVal) {
+        const row = document.createElement("div");
+        row.className = "pair-row";
+        row.innerHTML = `
+          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)" />
+          <input type="text" class="p-b" placeholder="חלק ב' המתאים" />
+          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
+        `;
+        row.querySelector(".p-a").value = aVal || "";
+        row.querySelector(".p-b").value = bVal || "";
+        row.querySelector(".p-del").addEventListener("click", () => row.remove());
+        container.appendChild(row);
+      }
+
+      function renderPairsEditor(containerId, pairs) {
+        const box = document.getElementById(containerId);
+        box.innerHTML = "";
+        (pairs || []).forEach((p) => createPairRow(box, p.a, p.b));
+      }
+
+      function readPairsEditor(containerId) {
+        return [...document.querySelectorAll(`#${containerId} .pair-row`)]
+          .map((r) => ({
+            a: r.querySelector(".p-a").value.trim(),
+            b: r.querySelector(".p-b").value.trim()
+          }))
+          .filter((p) => p.a && p.b);
+      }
+
+      document.getElementById("openEditorBtn").addEventListener("click", () => {
+        backdrop.classList.remove("hidden");
+        authView.classList.remove("hidden");
+        editorView.classList.add("hidden");
+        document.getElementById("passInput").value = "";
+        document.getElementById("authMsg").textContent = "";
+      });
+      document.getElementById("btnCancelAuth").addEventListener("click", () => backdrop.classList.add("hidden"));
+      document.getElementById("btnCloseEditor").addEventListener("click", () => backdrop.classList.add("hidden"));
+
+      document.querySelectorAll(".tab").forEach((t) => {
+        t.addEventListener("click", () => {
+          document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
+          t.classList.add("active");
+          const name = t.dataset.tab;
+          ["general", "pairs1", "pairs2", "riddle"].forEach((k) => {
+            document.getElementById(`tab-${k}`).classList.toggle("hidden", k !== name);
+          });
+        });
+      });
+
+      document.getElementById("btnLogin").addEventListener("click", () => {
+        if (document.getElementById("passInput").value === cfg.adminPass) {
+          authView.classList.add("hidden");
+          editorView.classList.remove("hidden");
+          draftImg = cfg.riddleImage || "";
+          document.getElementById("edTopTitle").value = cfg.topTitle;
+          document.getElementById("edStartTitle").value = cfg.startTitle;
+          document.getElementById("edStartDesc").value = cfg.startDesc;
+          document.getElementById("edEndTitle").value = cfg.endTitle;
+          document.getElementById("edEndCredits").value = cfg.endCredits;
+          document.getElementById("edPass").value = cfg.adminPass;
+          document.getElementById("edRiddleTitle").value = cfg.riddleTitle;
+          document.getElementById("edRiddleText").value = cfg.riddleText;
+          document.getElementById("edRiddleAnswers").value = (cfg.riddleAnswers || []).join(", ");
+          document.getElementById("edHintTitle").value = cfg.hintTitle;
+          document.getElementById("edHintText").value = cfg.hintText;
+          document.getElementById("imgState").textContent = draftImg ? "תמונה מצורפת" : "ללא תמונה";
+          document.getElementById("editorMsg").textContent = "";
+          renderPairsEditor("pairsList1", cfg.pairs1);
+          renderPairsEditor("pairsList2", cfg.pairs2);
+        } else {
+          document.getElementById("authMsg").textContent = "סיסמה שגויה.";
+        }
+      });
+
+      document.getElementById("addPair1").addEventListener("click", () => {
+        createPairRow(document.getElementById("pairsList1"), "", "");
+      });
+      document.getElementById("addPair2").addEventListener("click", () => {
+        createPairRow(document.getElementById("pairsList2"), "", "");
+      });
+
+      document.getElementById("edRiddleFile").addEventListener("change", (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          draftImg = String(r.result || "");
+          document.getElementById("imgState").textContent = `נבחרה: ${f.name}`;
+        };
+        r.readAsDataURL(f);
+      });
+      document.getElementById("btnRemoveImg").addEventListener("click", () => {
+        draftImg = "";
+        document.getElementById("edRiddleFile").value = "";
+        document.getElementById("imgState").textContent = "ללא תמונה";
+      });
+
+      function collectCfg() {
+        const p1 = readPairsEditor("pairsList1");
+        const p2 = readPairsEditor("pairsList2");
+        const ans = document.getElementById("edRiddleAnswers").value.split(",").map((s) => s.trim()).filter(Boolean);
+        return {
+          ...cfg,
+          topTitle: document.getElementById("edTopTitle").value.trim() || DEFAULT_CFG.topTitle,
+          startTitle: document.getElementById("edStartTitle").value.trim() || DEFAULT_CFG.startTitle,
+          startDesc: document.getElementById("edStartDesc").value.trim(),
+          endTitle: document.getElementById("edEndTitle").value.trim() || DEFAULT_CFG.endTitle,
+          endCredits: document.getElementById("edEndCredits").value.trim(),
+          adminPass: document.getElementById("edPass").value.trim() || cfg.adminPass,
+          pairs1: p1.length ? p1 : DEFAULT_CFG.pairs1,
+          pairs2: p2.length ? p2 : DEFAULT_CFG.pairs2,
+          riddleTitle: document.getElementById("edRiddleTitle").value.trim() || DEFAULT_CFG.riddleTitle,
+          riddleText: document.getElementById("edRiddleText").value.trim(),
+          riddleImage: draftImg,
+          riddleAnswers: ans.length ? ans : DEFAULT_CFG.riddleAnswers,
+          hintTitle: document.getElementById("edHintTitle").value.trim() || DEFAULT_CFG.hintTitle,
+          hintText: document.getElementById("edHintText").value.trim()
+        };
+      }
+
+      document.getElementById("btnSave").addEventListener("click", () => {
+        cfg = collectCfg();
+        writeStorage(cfg);
+        applyUI();
+        document.getElementById("editorMsg").textContent = "נשמר מקומית. לפרסום לכולם לחץ 'הורד index.html מעודכן'.";
+      });
+
+      document.getElementById("btnDownload").addEventListener("click", () => {
+        cfg = collectCfg();
+        writeStorage(cfg);
+        applyUI();
+
+        const configScript = document.getElementById("embedded-config");
+        const prevText = configScript.textContent;
+        configScript.textContent = JSON.stringify(cfg).replace(/</g, "\\u003c");
+        const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        configScript.textContent = prevText;
+
+        const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "index.html";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      applyUI();
+    })();
+  </script>
+
+
+<span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span></body></html>
