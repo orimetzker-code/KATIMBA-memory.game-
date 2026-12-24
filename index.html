@@ -161,38 +161,38 @@
 <body>
   <header class="topbar">
     <span class="brand" id="uiTopTitle">משימה: סביבה והופעה</span>
-    <button type="button" class="btn btn-ghost btn-sm" id="openEditorBtn" fdprocessedid="1mnp5k">⚙️ הגדרות</button>
+    <button type="button" class="btn btn-ghost btn-sm" id="openEditorBtn">⚙️ הגדרות</button>
   </header>
 
   <main class="wrap">
-    <section class="card hidden" id="s-start">
+    <section class="card" id="s-start">
       <h1 id="uiStartTitle">ברוכים הבאים למשימה</h1>
       <p id="uiStartDesc">התאימו את כל הזוגות בדף 1 ובדף 2, עברו למסך הסיום ופתרו את החידה כדי לקבל את הרמז הבא.</p>
-      <div class="row"><button type="button" class="btn" id="btnStart" fdprocessedid="5ze6ie">התחלת המשחק</button></div>
+      <div class="row"><button type="button" class="btn" id="btnStart">התחלת המשחק</button></div>
     </section>
 
-    <section class="card" id="s-l1">
+    <section class="card hidden" id="s-l1">
       <div class="meta">
         <span>דף 1 מתוך 2</span>
-        <span>מהלכים: <strong id="moves1">1</strong></span>
+        <span>מהלכים: <strong id="moves1">0</strong></span>
         <span>זוגות: <strong id="pairs1">0/5</strong></span>
       </div>
-      <div class="grid" id="grid1"><button type="button" class="tile" fdprocessedid="fvkc2">؟</button><button type="button" class="tile" fdprocessedid="97wy6u">؟</button><button type="button" class="tile" fdprocessedid="lb9av4">؟</button><button type="button" class="tile" fdprocessedid="4bu8yd">؟</button><button type="button" class="tile" fdprocessedid="ygomer">؟</button><button type="button" class="tile" fdprocessedid="lt9oca">؟</button><button type="button" class="tile" fdprocessedid="1yd7l">؟</button><button type="button" class="tile" fdprocessedid="zd6fp9">؟</button><button type="button" class="tile" fdprocessedid="f1usvl">؟</button><button type="button" class="tile" fdprocessedid="2nt">؟</button></div>
-      <div class="row"><button type="button" class="btn btn-ok" id="btnToL2" fdprocessedid="0ri31c" disabled="">מעבר לדף 2 מתוך 2</button></div>
+      <div class="grid" id="grid1"></div>
+      <div class="row"><button type="button" class="btn btn-ok" id="btnToL2" disabled>מעבר לדף 2 מתוך 2</button></div>
     </section>
 
     <section class="card hidden" id="s-l2">
       <div class="meta">
         <span>דף 2 מתוך 2</span>
-        <span>מהלכים: <strong id="moves2">31</strong></span>
-        <span>זוגות: <strong id="pairs2">9/9</strong></span>
+        <span>מהלכים: <strong id="moves2">0</strong></span>
+        <span>זוגות: <strong id="pairs2">0/9</strong></span>
       </div>
-      <div class="grid" id="grid2"><button type="button" class="tile open done" fdprocessedid="irquom">בעלי חיים ימיים</button><button type="button" class="tile open done" fdprocessedid="wwqhll">ס'- אילת</button><button type="button" class="tile open done" fdprocessedid="f4wcij">ס'- פארק הירקון</button><button type="button" class="tile open done" fdprocessedid="b7pvq">ס'- ים המלח</button><button type="button" class="tile open done" fdprocessedid="ssm707">ס'- חוף ים</button><button type="button" class="tile open done" fdprocessedid="vxb2na">ס'- החרמון</button><button type="button" class="tile open done" fdprocessedid="q60roc">אצטרובל</button><button type="button" class="tile open done" fdprocessedid="kxh1f4">ס'- הנגב</button><button type="button" class="tile open done" fdprocessedid="697cyd">הכותל המערבי</button><button type="button" class="tile open done" fdprocessedid="4r6ula">ס'- ירושלים</button><button type="button" class="tile open done" fdprocessedid="n20e8">הכינרת</button><button type="button" class="tile open done" fdprocessedid="ujq0g6">פתיתי שלג</button><button type="button" class="tile open done" fdprocessedid="dtt28s">גביש מלח</button><button type="button" class="tile open done" fdprocessedid="trj4ut">נחל הירקון</button><button type="button" class="tile open done" fdprocessedid="j7g8wa2">ס'- טבריה</button><button type="button" class="tile open done" fdprocessedid="hlt0t">הים האדום</button><button type="button" class="tile open done" fdprocessedid="m7zgy8">חיות מדבר</button><button type="button" class="tile open done" fdprocessedid="45m119">ס'- יערות הכרמל</button></div>
-      <div class="row"><button type="button" class="btn btn-ok" id="btnToEnd" fdprocessedid="dkawl">סיום המשחקים</button></div>
+      <div class="grid" id="grid2"></div>
+      <div class="row"><button type="button" class="btn btn-ok" id="btnToEnd" disabled>סיום המשחקים</button></div>
     </section>
 
     <section class="card hidden" id="s-end">
-      <h1 id="uiEndTitle">כל הכבוד! הייתם 100% והראיתם שאתם יודעים להתייחס לסביבתכם והופעתכם בהדרכה.</h1>
+      <h1 id="uiEndTitle">כל הכבוד!</h1>
       <p id="uiEndCredits">סיימתם את שני שלבי הזיכרון. לחצו למעבר לדף החידה.</p>
       <div class="row">
         <button type="button" class="btn" id="btnToRiddle">לדף החידה</button>
@@ -201,18 +201,18 @@
     </section>
 
     <section class="card hidden" id="s-riddle">
-      <h1 id="uiRiddleTitle">גלו מה הן המילים המבולגנות, וענו על השאלה. יש להזין את התשובה בתיבת הטקסט למטה.</h1>
-      <p id="uiRiddleText">םהמ ישאר תוביתה מילכל הכרדהל הנוכנ הדימעו לומ להק ?</p>
+      <h1 id="uiRiddleTitle">החידה</h1>
+      <p id="uiRiddleText"></p>
       <img id="uiRiddleImg" class="riddle-img hidden" alt="תמונה לחידה">
       <div class="field">
         <label for="riddleInput">פתרון החידה</label>
-        <input type="text" id="riddleInput" placeholder="הקלד תשובה..." autocomplete="off" fdprocessedid="j8cufe">
+        <input type="text" id="riddleInput" placeholder="הקלד תשובה..." autocomplete="off">
       </div>
       <div class="row">
-        <button type="button" class="btn" id="btnCheckRiddle" fdprocessedid="3rgnz6">בדיקה</button>
-        <button type="button" class="btn btn-ghost" id="btnBackEnd" fdprocessedid="cn485m">חזרה לסיום</button>
+        <button type="button" class="btn" id="btnCheckRiddle">בדיקה</button>
+        <button type="button" class="btn btn-ghost" id="btnBackEnd">חזרה לסיום</button>
       </div>
-      <div class="msg ok" id="riddleMsg">נכון! מעביר לרמז...</div>
+      <div class="msg" id="riddleMsg"></div>
     </section>
 
     <section class="card hidden" id="s-hint">
@@ -222,9 +222,9 @@
     </section>
   </main>
 
-  <div class="backdrop" id="modalBackdrop">
+  <div class="backdrop hidden" id="modalBackdrop">
     <div class="modal">
-      <div id="authView" class="hidden">
+      <div id="authView">
         <h2>כניסת מנהל</h2>
         <div class="field">
           <label for="passInput">סיסמה (ברירת מחדל: 1234)</label>
@@ -237,119 +237,63 @@
         <div class="msg err" id="authMsg"></div>
       </div>
 
-      <div class="" id="editorView">
+      <div class="hidden" id="editorView">
         <h2>עריכת אתר</h2>
         <div class="tabs">
-          <button type="button" class="tab" data-tab="general" fdprocessedid="qkocb">כללי וסיום</button>
-          <button type="button" class="tab" data-tab="pairs1" fdprocessedid="jaij4h">זוגות דף 1</button>
-          <button type="button" class="tab" data-tab="pairs2" fdprocessedid="i8nqef">זוגות דף 2</button>
-          <button type="button" class="tab active" data-tab="riddle" fdprocessedid="spit62">חידה ורמז</button>
+          <button type="button" class="tab active" data-tab="general">כללי וסיום</button>
+          <button type="button" class="tab" data-tab="pairs1">זוגות דף 1</button>
+          <button type="button" class="tab" data-tab="pairs2">זוגות דף 2</button>
+          <button type="button" class="tab" data-tab="riddle">חידה ורמז</button>
         </div>
 
-        <div id="tab-general" class="hidden">
-          <div class="field"><label>כותרת עליונה</label><input type="text" id="edTopTitle" fdprocessedid="f8jr6"></div>
-          <div class="field"><label>כותרת פתיחה</label><input type="text" id="edStartTitle" fdprocessedid="aoihv"></div>
+        <div id="tab-general">
+          <div class="field"><label>כותרת עליונה</label><input type="text" id="edTopTitle"></div>
+          <div class="field"><label>כותרת פתיחה</label><input type="text" id="edStartTitle"></div>
           <div class="field"><label>תיאור המשימה</label><textarea id="edStartDesc"></textarea></div>
-          <div class="field"><label>כותרת מסך סיום</label><input type="text" id="edEndTitle" fdprocessedid="siqrvh"></div>
+          <div class="field"><label>כותרת מסך סיום</label><input type="text" id="edEndTitle"></div>
           <div class="field"><label>כתוביות מסך סיום</label><textarea id="edEndCredits"></textarea></div>
-          <div class="field"><label>סיסמת מנהל</label><input type="text" id="edPass" fdprocessedid="eg3k1p"></div>
+          <div class="field"><label>סיסמת מנהל</label><input type="text" id="edPass"></div>
         </div>
 
         <div class="hidden" id="tab-pairs1">
           <div class="pair-head">כל שורה היא זוג שמתאים זה לזה (מילים או משפטים שונים).</div>
-          <div id="pairsList1"><div class="pair-row">
-          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
-          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
-          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
-        </div><div class="pair-row">
-          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
-          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
-          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
-        </div><div class="pair-row">
-          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
-          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
-          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
-        </div><div class="pair-row">
-          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
-          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
-          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
-        </div><div class="pair-row">
-          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
-          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
-          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
-        </div></div>
-          <button type="button" class="btn btn-ghost btn-sm" id="addPair1" fdprocessedid="gegqzc">+ הוסף זוג לדף 1</button>
+          <div id="pairsList1"></div>
+          <button type="button" class="btn btn-ghost btn-sm" id="addPair1">+ הוסף זוג לדף 1</button>
         </div>
 
         <div class="hidden" id="tab-pairs2">
           <div class="pair-head">כל שורה היא זוג שמתאים זה לזה לדף 2.</div>
-          <div id="pairsList2"><div class="pair-row">
-          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
-          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
-          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
-        </div><div class="pair-row">
-          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
-          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
-          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
-        </div><div class="pair-row">
-          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
-          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
-          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
-        </div><div class="pair-row">
-          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
-          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
-          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
-        </div><div class="pair-row">
-          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
-          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
-          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
-        </div><div class="pair-row">
-          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
-          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
-          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
-        </div><div class="pair-row">
-          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
-          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
-          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
-        </div><div class="pair-row">
-          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
-          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
-          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
-        </div><div class="pair-row">
-          <input type="text" class="p-a" placeholder="חלק א' (מילה או משפט)">
-          <input type="text" class="p-b" placeholder="חלק ב' המתאים">
-          <button type="button" class="btn btn-ghost btn-sm p-del">מחק</button>
-        </div></div>
-          <button type="button" class="btn btn-ghost btn-sm" id="addPair2" fdprocessedid="w8vw3f">+ הוסף זוג לדף 2</button>
+          <div id="pairsList2"></div>
+          <button type="button" class="btn btn-ghost btn-sm" id="addPair2">+ הוסף זוג לדף 2</button>
         </div>
 
-        <div class="" id="tab-riddle">
-          <div class="field"><label>כותרת החידה</label><input type="text" id="edRiddleTitle" fdprocessedid="vamh7"></div>
+        <div class="hidden" id="tab-riddle">
+          <div class="field"><label>כותרת החידה</label><input type="text" id="edRiddleTitle"></div>
           <div class="field"><label>נוסח החידה</label><textarea id="edRiddleText"></textarea></div>
           <div class="field">
             <label>תמונה לחידה (אופציונלי)</label>
             <input type="file" id="edRiddleFile" accept="image/*">
             <div class="row">
-              <button type="button" class="btn btn-ghost btn-sm" id="btnRemoveImg" fdprocessedid="zwoz7">הסר תמונה</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnRemoveImg">הסר תמונה</button>
               <span class="pair-head" id="imgState">ללא תמונה</span>
             </div>
           </div>
-          <div class="field"><label>תשובות נכונות (מופרדות בפסיק)</label><input type="text" id="edRiddleAnswers" fdprocessedid="ftyvyp"></div>
-          <div class="field"><label>כותרת מסך הרמז</label><input type="text" id="edHintTitle" fdprocessedid="5f8tq"></div>
+          <div class="field"><label>תשובות נכונות (מופרדות בפסיק)</label><input type="text" id="edRiddleAnswers"></div>
+          <div class="field"><label>כותרת מסך הרמז</label><input type="text" id="edHintTitle"></div>
           <div class="field"><label>הרמז למשימה הבאה</label><textarea id="edHintText"></textarea></div>
         </div>
 
         <div class="row">
-          <button type="button" class="btn btn-ok" id="btnSave" fdprocessedid="5mob7">שמור שינויים</button>
-          <button type="button" class="btn" id="btnDownload" fdprocessedid="y1cvqt">הורד index.html מעודכן</button>
-          <button type="button" class="btn btn-ghost" id="btnCloseEditor" fdprocessedid="rbtl7y">סגור</button>
+          <button type="button" class="btn btn-ok" id="btnSave">שמור שינויים</button>
+          <button type="button" class="btn" id="btnDownload">הורד index.html מעודכן</button>
+          <button type="button" class="btn btn-ghost" id="btnCloseEditor">סגור</button>
         </div>
         <div class="msg ok" id="editorMsg"></div>
       </div>
     </div>
   </div>
 
-  <script id="embedded-config" type="application/json">{"adminPass":"1621","topTitle":"משימה: סביבה והופעה","startTitle":"ברוכים הבאים למשימה","startDesc":"התאימו את כל הזוגות בדף 1 ובדף 2, עברו למסך הסיום ופתרו את החידה כדי לקבל את הרמז הבא.","pairs1":[{"a":"דגמ\"ח ארוך","b":"ג'ינס קרוע"},{"a":"חולצת של\"ח","b":"גופיה"},{"a":"נעליים סגורות","b":"כפכפים"},{"a":"ידיים חופשיות","b":"ידיים בכיסים"},{"a":"עמידה זקופה","b":"עמידה כפופה"}],"pairs2":[{"a":"ס'- ירושלים","b":"הכותל המערבי"},{"a":"ס'- פארק הירקון","b":"נחל הירקון"},{"a":"ס'- הנגב","b":"חיות מדבר"},{"a":"ס'- החרמון","b":"פתיתי שלג"},{"a":"ס'- חוף ים","b":"בעלי חיים ימיים"},{"a":"ס'- אילת","b":"הים האדום"},{"a":"ס'- טבריה","b":"הכינרת"},{"a":"ס'- יערות הכרמל","b":"אצטרובל"},{"a":"ס'- ים המלח","b":"גביש מלח"}],"endTitle":"כל הכבוד! הייתם 100% והראיתם שאתם יודעים להתייחס לסביבתכם והופעתכם בהדרכה.","endCredits":"סיימתם את שני שלבי הזיכרון. לחצו למעבר לדף החידה.","riddleTitle":"גלו מה הן המילים המבולגנות, וענו על השאלה. יש להזין את התשובה בתיבת הטקסט למטה.","riddleText":"םהמ ישאר תוביתה מילכל הכרדהל הנוכנ הדימעו לומ להק ?","riddleImage":"","riddleAnswers":["קתימבה נס\"א","קתימבה נסא."],"hintTitle":"נכון מאוד!","hintText":"הרמז למשימה הבאה יופיע כאן."}</script>
+  <script id="embedded-config" type="application/json">{"adminPass":"1621","topTitle":"משימה: סביבה והופעה","startTitle":"ברוכים הבאים למשימה","startDesc":"התאימו את כל הזוגות בדף 1 ובדף 2, עברו למסך הסיום ופתרו את החידה כדי לקבל את הרמז הבא.","pairs1":[{"a":"דגמ\"ח ארוך","b":"ג'ינס קרוע"},{"a":"חולצת של\"ח","b":"גופיה"},{"a":"נעליים סגורות","b":"כפכפים"},{"a":"ידיים חופשיות","b":"ידיים בכיסים"},{"a":"עמידה זקופה","b":"עמידה כפופה"}],"pairs2":[{"a":"ס'- ירושלים","b":"הכותל המערבי"},{"a":"ס'- פארק הירקון","b":"נחל הירקון"},{"a":"ס'- הנגב","b":"חיות מדבר"},{"a":"ס'- החרמון","b":"פתיתי שלג"},{"a":"ס'- חוף ים","b":"בעלי חיים ימיים"},{"a":"ס'- אילת","b":"הים האדום"},{"a":"ס'- טבריה","b":"הכינרת"},{"a":"ס'- יערות הכרמל","b":"אצטרובל"},{"a":"ס'- ים המלח","b":"גביש מלח"}],"endTitle":"כל הכבוד! הייתם 100% והראיתם שאתם יודעים להתייחס לסביבתכם והופעתכם בהדרכה.","endCredits":"סיימתם את שני שלבי הזיכרון. לחצו למעבר לדף החידה.","riddleTitle":"גלו מה הן המילים המבולגנות, וענו על השאלה. יש להזין את התשובה בתיבת הטקסט למטה.","riddleText":"םהמ ישאר תוביתה מילכל הכרדהל הנוכנ הדימעו לומ להק ?","riddleImage":"","riddleAnswers":["קתימבה נס\"א","קתימבה נסא"],"hintTitle":"נכון מאוד!","hintText":"הרמז למשימה הבאה יופיע כאן."}</script>
   <script>
     (function () {
       const STORAGE_KEY = "memory_pairs_riddle_v1";
@@ -407,7 +351,8 @@
         } catch {}
       }
 
-      let cfg = { ...DEFAULT_CFG, ...(readEmbedded() || readStorage() || {}) };
+      const embedded = readEmbedded();
+      let cfg = { ...DEFAULT_CFG, ...(embedded || readStorage() || {}) };
       let draftImg = cfg.riddleImage || "";
 
       function show(id) {
@@ -515,16 +460,18 @@
         });
       }
 
-      document.getElementById("btnStart").addEventListener("click", () => {
+      function startGameFromBeginning() {
         runLevel(cfg.pairs1, "grid1", "moves1", "pairs1", "btnToL2");
         show("s-l1");
-      });
+      }
+
+      document.getElementById("btnStart").addEventListener("click", startGameFromBeginning);
       document.getElementById("btnToL2").addEventListener("click", () => {
         runLevel(cfg.pairs2, "grid2", "moves2", "pairs2", "btnToEnd");
         show("s-l2");
       });
       document.getElementById("btnToEnd").addEventListener("click", () => show("s-end"));
-      document.getElementById("btnRestart1").addEventListener("click", () => show("s-start"));
+      document.getElementById("btnRestart1").addEventListener("click", startGameFromBeginning);
       document.getElementById("btnRestart2").addEventListener("click", () => show("s-start"));
       document.getElementById("btnBackEnd").addEventListener("click", () => show("s-end"));
 
@@ -534,7 +481,7 @@
         show("s-riddle");
       });
 
-      const norm = (s) => (s || "").trim().toLowerCase().replace(/\s+/g, " ");
+      const norm = (s) => (s || "").trim().toLowerCase().replace(/\s+/g, " ").replace(/[.!?]+$/g, "").trim();
       document.getElementById("btnCheckRiddle").addEventListener("click", () => {
         const ans = norm(document.getElementById("riddleInput").value);
         const okList = (cfg.riddleAnswers || []).map(norm).filter(Boolean);
@@ -557,6 +504,12 @@
       const backdrop = document.getElementById("modalBackdrop");
       const authView = document.getElementById("authView");
       const editorView = document.getElementById("editorView");
+
+      function closeModal() {
+        backdrop.classList.add("hidden");
+        authView.classList.add("hidden");
+        editorView.classList.add("hidden");
+      }
 
       function createPairRow(container, aVal, bVal) {
         const row = document.createElement("div");
@@ -594,8 +547,8 @@
         document.getElementById("passInput").value = "";
         document.getElementById("authMsg").textContent = "";
       });
-      document.getElementById("btnCancelAuth").addEventListener("click", () => backdrop.classList.add("hidden"));
-      document.getElementById("btnCloseEditor").addEventListener("click", () => backdrop.classList.add("hidden"));
+      document.getElementById("btnCancelAuth").addEventListener("click", closeModal);
+      document.getElementById("btnCloseEditor").addEventListener("click", closeModal);
 
       document.querySelectorAll(".tab").forEach((t) => {
         t.addEventListener("click", () => {
@@ -694,8 +647,20 @@
         const configScript = document.getElementById("embedded-config");
         const prevText = configScript.textContent;
         configScript.textContent = JSON.stringify(cfg).replace(/</g, "\\u003c");
+
+        const prevBackdropHidden = backdrop.classList.contains("hidden");
+        const prevAuthHidden = authView.classList.contains("hidden");
+        const prevEditorHidden = editorView.classList.contains("hidden");
+        backdrop.classList.add("hidden");
+        authView.classList.remove("hidden");
+        editorView.classList.add("hidden");
+
         const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
         configScript.textContent = prevText;
+        backdrop.classList.toggle("hidden", prevBackdropHidden);
+        authView.classList.toggle("hidden", prevAuthHidden);
+        editorView.classList.toggle("hidden", prevEditorHidden);
 
         const blob = new Blob([html], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob);
@@ -706,9 +671,9 @@
         URL.revokeObjectURL(url);
       });
 
+      closeModal();
       applyUI();
+      show("s-start");
     })();
   </script>
-
-
-<span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span></body></html>
+</body></html>
