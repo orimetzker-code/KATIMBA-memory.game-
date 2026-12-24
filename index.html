@@ -177,6 +177,7 @@
         <span>מהלכים: <strong id="moves1">0</strong></span>
         <span>זוגות: <strong id="pairs1">0/5</strong></span>
       </div>
+      <p id="uiLevel1Desc"></p>
       <div class="grid" id="grid1"></div>
       <div class="row"><button type="button" class="btn btn-ok" id="btnToL2" disabled>מעבר לדף 2 מתוך 2</button></div>
     </section>
@@ -187,6 +188,7 @@
         <span>מהלכים: <strong id="moves2">0</strong></span>
         <span>זוגות: <strong id="pairs2">0/9</strong></span>
       </div>
+      <p id="uiLevel2Desc"></p>
       <div class="grid" id="grid2"></div>
       <div class="row"><button type="button" class="btn btn-ok" id="btnToEnd" disabled>סיום המשחקים</button></div>
     </section>
@@ -250,6 +252,8 @@
           <div class="field"><label>כותרת עליונה</label><input type="text" id="edTopTitle"></div>
           <div class="field"><label>כותרת פתיחה</label><input type="text" id="edStartTitle"></div>
           <div class="field"><label>תיאור המשימה</label><textarea id="edStartDesc"></textarea></div>
+          <div class="field"><label>הסבר דף 1</label><textarea id="edLevel1Desc"></textarea></div>
+          <div class="field"><label>הסבר דף 2</label><textarea id="edLevel2Desc"></textarea></div>
           <div class="field"><label>כותרת מסך סיום</label><input type="text" id="edEndTitle"></div>
           <div class="field"><label>כתוביות מסך סיום</label><textarea id="edEndCredits"></textarea></div>
           <div class="field"><label>סיסמת מנהל</label><input type="text" id="edPass"></div>
@@ -293,7 +297,7 @@
     </div>
   </div>
 
-  <script id="embedded-config" type="application/json">{"adminPass":"1621","topTitle":"משימה: סביבה והופעה","startTitle":"ברוכים הבאים למשימה","startDesc":"התאימו את כל הזוגות בדף 1 ובדף 2, עברו למסך הסיום ופתרו את החידה כדי לקבל את הרמז הבא.","pairs1":[{"a":"דגמ\"ח ארוך","b":"ג'ינס קרוע"},{"a":"חולצת של\"ח","b":"גופיה"},{"a":"נעליים סגורות","b":"כפכפים"},{"a":"ידיים חופשיות","b":"ידיים בכיסים"},{"a":"עמידה זקופה","b":"עמידה כפופה"}],"pairs2":[{"a":"ס'- ירושלים","b":"הכותל המערבי"},{"a":"ס'- פארק הירקון","b":"נחל הירקון"},{"a":"ס'- הנגב","b":"חיות מדבר"},{"a":"ס'- החרמון","b":"פתיתי שלג"},{"a":"ס'- חוף ים","b":"בעלי חיים ימיים"},{"a":"ס'- אילת","b":"הים האדום"},{"a":"ס'- טבריה","b":"הכינרת"},{"a":"ס'- יערות הכרמל","b":"אצטרובל"},{"a":"ס'- ים המלח","b":"גביש מלח"}],"endTitle":"כל הכבוד! הייתם 100% והראיתם שאתם יודעים להתייחס לסביבתכם והופעתכם בהדרכה.","endCredits":"סיימתם את שני שלבי הזיכרון. לחצו למעבר לדף החידה.","riddleTitle":"גלו מה הן המילים המבולגנות, וענו על השאלה. יש להזין את התשובה בתיבת הטקסט למטה.","riddleText":"םהמ ישאר תוביתה מילכל הכרדהל הנוכנ הדימעו לומ להק ?","riddleImage":"","riddleAnswers":["קתימבה נס\"א","קתימבה נסא"],"hintTitle":"נכון מאוד!","hintText":"הרמז למשימה הבאה יופיע כאן."}</script>
+  <script id="embedded-config" type="application/json">{"adminPass":"1621","topTitle":"משימה: סביבה והופעה","startTitle":"ברוכים הבאים למשימה","startDesc":"התאימו את כל הזוגות בדף 1 ובדף 2, עברו למסך הסיום ופתרו את החידה כדי לקבל את הרמז הבא.","level1Desc":"מצאו את כל הזוגות. כל זוג מורכב מ- לעשות+לא לעשות על הופעה בהדרכה (דיגום, עמידה וכו').","level2Desc":"מצאו את כל הזוגות. כל זוג מורכב מ- סביבת הדרכה ונושא/אביזר הדרכה המתאים לה.","pairs1":[{"a":"דגמ\"ח ארוך","b":"ג'ינס קרוע"},{"a":"חולצת של\"ח","b":"גופיה"},{"a":"נעליים סגורות","b":"כפכפים"},{"a":"ידיים חופשיות","b":"ידיים בכיסים"},{"a":"עמידה זקופה","b":"עמידה כפופה"}],"pairs2":[{"a":"ס'- ירושלים","b":"הכותל המערבי"},{"a":"ס'- פארק הירקון","b":"נחל הירקון"},{"a":"ס'- הנגב","b":"חיות מדבר"},{"a":"ס'- החרמון","b":"פתיתי שלג"},{"a":"ס'- חוף ים","b":"בעלי חיים ימיים"},{"a":"ס'- אילת","b":"הים האדום"},{"a":"ס'- טבריה","b":"הכינרת"},{"a":"ס'- יערות הכרמל","b":"אצטרובל"},{"a":"ס'- ים המלח","b":"גביש מלח"}],"endTitle":"כל הכבוד! הייתם 100% והראיתם שאתם יודעים להתייחס לסביבתכם והופעתכם בהדרכה.","endCredits":"סיימתם את שני שלבי הזיכרון. לחצו למעבר לדף החידה.","riddleTitle":"גלו מה הן המילים המבולגנות, וענו על השאלה. יש להזין את התשובה בתיבת הטקסט למטה.","riddleText":"םהמ ישאר תוביתה מילכל הכרדהל הנוכנ הדימעו לומ להק ?","riddleImage":"","riddleAnswers":["קתימבה נס\"א","קתימבה נסא"],"hintTitle":"נכון מאוד!","hintText":"הרמז למשימה הבאה יופיע כאן."}</script>
   <script>
     (function () {
       const STORAGE_KEY = "memory_pairs_riddle_v1";
@@ -303,6 +307,8 @@
         topTitle: "המשימה",
         startTitle: "ברוכים הבאים למשימה",
         startDesc: "התאימו את כל הזוגות בדף 1 ובדף 2, עברו למסך הסיום ופתרו את החידה כדי לקבל את הרמז.",
+        level1Desc: "",
+        level2Desc: "",
         pairs1: [
           { a: "בירת ישראל", b: "ירושלים" },
           { a: "כוכב הלכת הקרוב לשמש", b: "חמה" },
@@ -366,6 +372,15 @@
         document.getElementById("uiTopTitle").textContent = cfg.topTitle;
         document.getElementById("uiStartTitle").textContent = cfg.startTitle;
         document.getElementById("uiStartDesc").textContent = cfg.startDesc;
+
+        const l1Desc = document.getElementById("uiLevel1Desc");
+        l1Desc.textContent = cfg.level1Desc || "";
+        l1Desc.classList.toggle("hidden", !(cfg.level1Desc || "").trim());
+
+        const l2Desc = document.getElementById("uiLevel2Desc");
+        l2Desc.textContent = cfg.level2Desc || "";
+        l2Desc.classList.toggle("hidden", !(cfg.level2Desc || "").trim());
+
         document.getElementById("uiEndTitle").textContent = cfg.endTitle;
         document.getElementById("uiEndCredits").textContent = cfg.endCredits;
         document.getElementById("uiRiddleTitle").textContent = cfg.riddleTitle;
@@ -569,6 +584,8 @@
           document.getElementById("edTopTitle").value = cfg.topTitle;
           document.getElementById("edStartTitle").value = cfg.startTitle;
           document.getElementById("edStartDesc").value = cfg.startDesc;
+          document.getElementById("edLevel1Desc").value = cfg.level1Desc || "";
+          document.getElementById("edLevel2Desc").value = cfg.level2Desc || "";
           document.getElementById("edEndTitle").value = cfg.endTitle;
           document.getElementById("edEndCredits").value = cfg.endCredits;
           document.getElementById("edPass").value = cfg.adminPass;
@@ -618,6 +635,8 @@
           topTitle: document.getElementById("edTopTitle").value.trim() || DEFAULT_CFG.topTitle,
           startTitle: document.getElementById("edStartTitle").value.trim() || DEFAULT_CFG.startTitle,
           startDesc: document.getElementById("edStartDesc").value.trim(),
+          level1Desc: document.getElementById("edLevel1Desc").value.trim(),
+          level2Desc: document.getElementById("edLevel2Desc").value.trim(),
           endTitle: document.getElementById("edEndTitle").value.trim() || DEFAULT_CFG.endTitle,
           endCredits: document.getElementById("edEndCredits").value.trim(),
           adminPass: document.getElementById("edPass").value.trim() || cfg.adminPass,
