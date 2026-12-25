@@ -90,16 +90,6 @@
     .tile.open { background: #0284c7; color: #fff; }
     .tile.done { background: #16a34a; color: #fff; }
     .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
-    .riddle-img {
-      display: block;
-      max-width: 100%;
-      max-height: 320px;
-      margin: 14px auto 18px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      object-fit: contain;
-      background: #0b1220;
-    }
     input[type="text"], input[type="password"], textarea {
       width: 100%;
       background: #0b1220;
@@ -114,6 +104,7 @@
     .msg { margin-top: 10px; font-weight: 600; min-height: 22px; }
     .msg.err { color: var(--err); }
     .msg.ok { color: #86efac; }
+    #uiHintText { white-space: pre-line; }
     .backdrop {
       position: fixed;
       inset: 0;
@@ -195,26 +186,11 @@
 
     <section class="card hidden" id="s-end">
       <h1 id="uiEndTitle">כל הכבוד!</h1>
-      <p id="uiEndCredits">סיימתם את שני שלבי הזיכרון. לחצו למעבר לדף החידה.</p>
+      <p id="uiEndCredits">סיימתם את שני שלבי הזיכרון. לחצו למעבר לדף הרמז.</p>
       <div class="row">
-        <button type="button" class="btn" id="btnToRiddle">לדף החידה</button>
+        <button type="button" class="btn" id="btnToHint">לדף הרמז</button>
         <button type="button" class="btn btn-ghost" id="btnRestart1">שחק שוב</button>
       </div>
-    </section>
-
-    <section class="card hidden" id="s-riddle">
-      <h1 id="uiRiddleTitle">החידה</h1>
-      <p id="uiRiddleText"></p>
-      <img id="uiRiddleImg" class="riddle-img hidden" alt="תמונה לחידה">
-      <div class="field">
-        <label for="riddleInput">פתרון החידה</label>
-        <input type="text" id="riddleInput" placeholder="הקלד תשובה..." autocomplete="off">
-      </div>
-      <div class="row">
-        <button type="button" class="btn" id="btnCheckRiddle">בדיקה</button>
-        <button type="button" class="btn btn-ghost" id="btnBackEnd">חזרה לסיום</button>
-      </div>
-      <div class="msg" id="riddleMsg"></div>
     </section>
 
     <section class="card hidden" id="s-hint">
@@ -245,7 +221,7 @@
           <button type="button" class="tab active" data-tab="general">כללי וסיום</button>
           <button type="button" class="tab" data-tab="pairs1">זוגות דף 1</button>
           <button type="button" class="tab" data-tab="pairs2">זוגות דף 2</button>
-          <button type="button" class="tab" data-tab="riddle">חידה ורמז</button>
+          <button type="button" class="tab" data-tab="riddle">רמז</button>
         </div>
 
         <div id="tab-general">
@@ -272,17 +248,6 @@
         </div>
 
         <div class="hidden" id="tab-riddle">
-          <div class="field"><label>כותרת החידה</label><input type="text" id="edRiddleTitle"></div>
-          <div class="field"><label>נוסח החידה</label><textarea id="edRiddleText"></textarea></div>
-          <div class="field">
-            <label>תמונה לחידה (אופציונלי)</label>
-            <input type="file" id="edRiddleFile" accept="image/*">
-            <div class="row">
-              <button type="button" class="btn btn-ghost btn-sm" id="btnRemoveImg">הסר תמונה</button>
-              <span class="pair-head" id="imgState">ללא תמונה</span>
-            </div>
-          </div>
-          <div class="field"><label>תשובות נכונות (מופרדות בפסיק)</label><input type="text" id="edRiddleAnswers"></div>
           <div class="field"><label>כותרת מסך הרמז</label><input type="text" id="edHintTitle"></div>
           <div class="field"><label>הרמז למשימה הבאה</label><textarea id="edHintText"></textarea></div>
         </div>
@@ -297,7 +262,7 @@
     </div>
   </div>
 
-  <script id="embedded-config" type="application/json">{"adminPass":"1621","topTitle":"משימה: סביבה והופעה","startTitle":"ברוכים הבאים למשימה","startDesc":"התאימו את כל הזוגות בדף 1 ובדף 2, עברו למסך הסיום ופתרו את החידה כדי לקבל את הרמז הבא.","level1Desc":"מצאו את כל הזוגות. כל זוג מורכב מ- לעשות+לא לעשות על הופעה בהדרכה (דיגום, עמידה וכו').","level2Desc":"מצאו את כל הזוגות. כל זוג מורכב מ- סביבת הדרכה ונושא/אביזר הדרכה המתאים לה.","pairs1":[{"a":"דגמ\"ח ארוך","b":"ג'ינס קרוע"},{"a":"חולצת של\"ח","b":"גופיה"},{"a":"נעליים סגורות","b":"כפכפים"},{"a":"ידיים חופשיות","b":"ידיים בכיסים"},{"a":"עמידה זקופה","b":"עמידה כפופה"}],"pairs2":[{"a":"ס'- ירושלים","b":"הכותל המערבי"},{"a":"ס'- פארק הירקון","b":"נחל הירקון"},{"a":"ס'- הנגב","b":"חיות מדבר"},{"a":"ס'- החרמון","b":"פתיתי שלג"},{"a":"ס'- חוף ים","b":"בעלי חיים ימיים"},{"a":"ס'- אילת","b":"הים האדום"},{"a":"ס'- טבריה","b":"הכינרת"},{"a":"ס'- יערות הכרמל","b":"אצטרובל"},{"a":"ס'- ים המלח","b":"גביש מלח"}],"endTitle":"כל הכבוד! הייתם 100% והראיתם שאתם יודעים להתייחס לסביבתכם והופעתכם בהדרכה.","endCredits":"סיימתם את שני שלבי הזיכרון. לחצו למעבר לדף החידה.","riddleTitle":"גלו מה הן המילים המבולגנות, וענו על השאלה. יש להזין את התשובה בתיבת הטקסט למטה.","riddleText":"םהמ ישאר תוביתה מילכל הכרדהל הנוכנ הדימעו לומ להק ?","riddleImage":"","riddleAnswers":["קתימבה נס\"א","קתימבה נסא"],"hintTitle":"נכון מאוד!","hintText":"הרמז למשימה הבאה יופיע כאן."}</script>
+  <script id="embedded-config" type="application/json">{"adminPass":"1621","topTitle":"משימה: סביבה והופעה","startTitle":"ברוכים הבאים למשימה","startDesc":"התאימו את כל הזוגות בדף 1 ובדף 2, ועברו למסך הסיום כדי לקבל את הרמז הבא.","level1Desc":"","level2Desc":"","pairs1":[{"a":"דגמ\"ח ארוך","b":"ג'ינס קרוע"},{"a":"חולצת של\"ח","b":"גופיה"},{"a":"נעליים סגורות","b":"כפכפים"},{"a":"ידיים חופשיות","b":"ידיים בכיסים"},{"a":"עמידה זקופה","b":"עמידה כפופה"}],"pairs2":[{"a":"ס'- ירושלים","b":"הכותל המערבי"},{"a":"ס'- פארק הירקון","b":"נחל הירקון"},{"a":"ס'- הנגב","b":"חיות מדבר"},{"a":"ס'- החרמון","b":"פתיתי שלג"},{"a":"ס'- חוף ים","b":"בעלי חיים ימיים"},{"a":"ס'- אילת","b":"הים האדום"},{"a":"ס'- טבריה","b":"הכינרת"},{"a":"ס'- יערות הכרמל","b":"אצטרובל"},{"a":"ס'- ים המלח","b":"גביש מלח"}],"endTitle":"כל הכבוד!","endCredits":"סיימתם את שני שלבי הזיכרון. הייתם 100% והראיתם שאתם יודעים להתייחס לסביבתכם והופעתכם בהדרכה. פתרו את החידה על מנת להגיע למשימה הבאה.","hintText":"בין שער לשער, בין כדור לכדור,\nעומדים דום ומסודרים בטור.\nאני קטן, ישראלי, סורי ויווני.\nלחידה הבאה גלו מי אני?"}</script>
   <script>
     (function () {
       const STORAGE_KEY = "memory_pairs_riddle_v1";
@@ -322,11 +287,7 @@
           { a: "סיום של מסע", b: "יעד" }
         ],
         endTitle: "כל הכבוד!",
-        endCredits: "סיימתם את שני שלבי הזיכרון. לחצו להמשך אל החידה.",
-        riddleTitle: "החידה",
-        riddleText: "כתבו כאן את החידה שלכם.",
-        riddleImage: "",
-        riddleAnswers: ["תשובה"],
+        endCredits: "סיימתם את שני שלבי הזיכרון. לחצו להמשך אל הרמז.",
         hintTitle: "נכון מאוד!",
         hintText: "הרמז למשימה הבאה יופיע כאן."
       };
@@ -359,7 +320,6 @@
 
       const embedded = readEmbedded();
       let cfg = { ...DEFAULT_CFG, ...(embedded || readStorage() || {}) };
-      let draftImg = cfg.riddleImage || "";
 
       function show(id) {
         document.querySelectorAll("main > section").forEach((s) => s.classList.add("hidden"));
@@ -383,19 +343,8 @@
 
         document.getElementById("uiEndTitle").textContent = cfg.endTitle;
         document.getElementById("uiEndCredits").textContent = cfg.endCredits;
-        document.getElementById("uiRiddleTitle").textContent = cfg.riddleTitle;
-        document.getElementById("uiRiddleText").textContent = cfg.riddleText;
         document.getElementById("uiHintTitle").textContent = cfg.hintTitle;
         document.getElementById("uiHintText").textContent = cfg.hintText;
-
-        const img = document.getElementById("uiRiddleImg");
-        if (cfg.riddleImage) {
-          img.src = cfg.riddleImage;
-          img.classList.remove("hidden");
-        } else {
-          img.removeAttribute("src");
-          img.classList.add("hidden");
-        }
       }
 
       function shuffle(arr) {
@@ -486,35 +435,9 @@
         show("s-l2");
       });
       document.getElementById("btnToEnd").addEventListener("click", () => show("s-end"));
+      document.getElementById("btnToHint").addEventListener("click", () => show("s-hint"));
       document.getElementById("btnRestart1").addEventListener("click", startGameFromBeginning);
       document.getElementById("btnRestart2").addEventListener("click", () => show("s-start"));
-      document.getElementById("btnBackEnd").addEventListener("click", () => show("s-end"));
-
-      document.getElementById("btnToRiddle").addEventListener("click", () => {
-        document.getElementById("riddleInput").value = "";
-        document.getElementById("riddleMsg").textContent = "";
-        show("s-riddle");
-      });
-
-      const norm = (s) => (s || "").trim().toLowerCase().replace(/\s+/g, " ").replace(/[.!?]+$/g, "").trim();
-      document.getElementById("btnCheckRiddle").addEventListener("click", () => {
-        const ans = norm(document.getElementById("riddleInput").value);
-        const okList = (cfg.riddleAnswers || []).map(norm).filter(Boolean);
-        const msg = document.getElementById("riddleMsg");
-        if (!ans) {
-          msg.className = "msg err";
-          msg.textContent = "נא להקליד תשובה.";
-          return;
-        }
-        if (okList.includes(ans)) {
-          msg.className = "msg ok";
-          msg.textContent = "נכון! מעביר לרמז...";
-          setTimeout(() => show("s-hint"), 450);
-        } else {
-          msg.className = "msg err";
-          msg.textContent = "לא נכון, נסו שוב.";
-        }
-      });
 
       const backdrop = document.getElementById("modalBackdrop");
       const authView = document.getElementById("authView");
@@ -580,7 +503,6 @@
         if (document.getElementById("passInput").value === cfg.adminPass) {
           authView.classList.add("hidden");
           editorView.classList.remove("hidden");
-          draftImg = cfg.riddleImage || "";
           document.getElementById("edTopTitle").value = cfg.topTitle;
           document.getElementById("edStartTitle").value = cfg.startTitle;
           document.getElementById("edStartDesc").value = cfg.startDesc;
@@ -589,12 +511,8 @@
           document.getElementById("edEndTitle").value = cfg.endTitle;
           document.getElementById("edEndCredits").value = cfg.endCredits;
           document.getElementById("edPass").value = cfg.adminPass;
-          document.getElementById("edRiddleTitle").value = cfg.riddleTitle;
-          document.getElementById("edRiddleText").value = cfg.riddleText;
-          document.getElementById("edRiddleAnswers").value = (cfg.riddleAnswers || []).join(", ");
           document.getElementById("edHintTitle").value = cfg.hintTitle;
           document.getElementById("edHintText").value = cfg.hintText;
-          document.getElementById("imgState").textContent = draftImg ? "תמונה מצורפת" : "ללא תמונה";
           document.getElementById("editorMsg").textContent = "";
           renderPairsEditor("pairsList1", cfg.pairs1);
           renderPairsEditor("pairsList2", cfg.pairs2);
@@ -610,26 +528,9 @@
         createPairRow(document.getElementById("pairsList2"), "", "");
       });
 
-      document.getElementById("edRiddleFile").addEventListener("change", (e) => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = () => {
-          draftImg = String(r.result || "");
-          document.getElementById("imgState").textContent = `נבחרה: ${f.name}`;
-        };
-        r.readAsDataURL(f);
-      });
-      document.getElementById("btnRemoveImg").addEventListener("click", () => {
-        draftImg = "";
-        document.getElementById("edRiddleFile").value = "";
-        document.getElementById("imgState").textContent = "ללא תמונה";
-      });
-
       function collectCfg() {
         const p1 = readPairsEditor("pairsList1");
         const p2 = readPairsEditor("pairsList2");
-        const ans = document.getElementById("edRiddleAnswers").value.split(",").map((s) => s.trim()).filter(Boolean);
         return {
           ...cfg,
           topTitle: document.getElementById("edTopTitle").value.trim() || DEFAULT_CFG.topTitle,
@@ -642,10 +543,6 @@
           adminPass: document.getElementById("edPass").value.trim() || cfg.adminPass,
           pairs1: p1.length ? p1 : DEFAULT_CFG.pairs1,
           pairs2: p2.length ? p2 : DEFAULT_CFG.pairs2,
-          riddleTitle: document.getElementById("edRiddleTitle").value.trim() || DEFAULT_CFG.riddleTitle,
-          riddleText: document.getElementById("edRiddleText").value.trim(),
-          riddleImage: draftImg,
-          riddleAnswers: ans.length ? ans : DEFAULT_CFG.riddleAnswers,
           hintTitle: document.getElementById("edHintTitle").value.trim() || DEFAULT_CFG.hintTitle,
           hintText: document.getElementById("edHintText").value.trim()
         };
